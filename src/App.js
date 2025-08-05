@@ -1,25 +1,20 @@
-import logo from './logo.svg';
-import './App.css';
-
+import 'bootstrap/dist/css/bootstrap.min.css';
+import LoginPage from './features/auth/pages/Login';
+import {BrowserRouter,Routes,Route} from 'react-router-dom';
+import SignupPage from './features/auth/pages/Signup';
+import ForgotPasswordPage from './features/auth/pages/ForgotPassword';
+import DashboardHome from './features/common/pages/Home';
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+   <BrowserRouter>
+   <Routes>
+    <Route path='/' element={<LoginPage/>}></Route>
+    <Route path='/login' element={<LoginPage/>}></Route>
+    <Route path='/sign-up' element={<SignupPage/>}></Route>
+    <Route path='/forgot-password' element={<ForgotPasswordPage></ForgotPasswordPage>}></Route>
+    <Route path='/home' element={<DashboardHome/>}></Route>
+   </Routes>
+   </BrowserRouter>
   );
 }
-
 export default App;
